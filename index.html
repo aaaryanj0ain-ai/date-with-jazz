@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d24">
+<title>A Date With Jazz ♡</title>
+<style>
+:root{--pink:#ff79ad;--rose:#ffb6cf;--cream:#fff5f8;--ink:#24152e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#170d24;color:var(--cream);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{display:none;min-height:100svh;padding:28px 18px;position:relative;overflow:hidden}
+.screen.active{display:flex;align-items:center;justify-content:center;animation:fade .65s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bg-glow{position:absolute;width:330px;height:330px;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none}
+.g1{background:#fa438e;top:-120px;left:-100px}.g2{background:#8c5bff;bottom:-140px;right:-100px}
+.panel{width:min(720px,100%);position:relative;z-index:1;text-align:center;padding:clamp(24px,5vw,48px);border:1px solid #ffffff25;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 24px 80px #0006;backdrop-filter:blur(14px)}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#ffc1d8}
+h1{font-size:clamp(38px,8vw,66px);line-height:1.03;margin:15px 0;color:#fff}
+h2{font-size:clamp(30px,6vw,46px);margin:10px 0 18px}
+p{font:16px/1.65 Arial,sans-serif;color:#f7dce8}
+.date{font:15px Arial,sans-serif;letter-spacing:.12em;color:#ffc1d8;margin:18px 0 25px}
+.btn{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(110deg,#ff79ad,#ffb2c9);color:#38152a;font-weight:bold;box-shadow:0 9px 25px #ff79ad45;transition:.2s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.secondary{background:#ffffff12;color:#fff;border:1px solid #ffffff45;box-shadow:none}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+
+.cinematic-scene{height:250px;transform-style:preserve-3d;overflow:visible}
+.couple3d{position:relative;width:230px;height:190px;transform-style:preserve-3d;animation:coupleFloat 4s ease-in-out infinite}
+.person{position:absolute;bottom:15px;width:92px;height:150px;transform-style:preserve-3d;filter:drop-shadow(0 14px 12px #0005)}
+.person-left{left:22px;transform:rotateY(12deg) rotateZ(-3deg);animation:leftSway 3.6s ease-in-out infinite}
+.person-right{right:22px;transform:rotateY(-12deg) rotateZ(3deg);animation:rightSway 3.6s ease-in-out infinite}
+.head{position:absolute;top:5px;left:17px;width:59px;height:65px;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#ffd9bd,#d98f77);box-shadow:inset -8px -5px 12px #9c514c55;z-index:2}
+.hair{position:absolute;z-index:3;top:0;left:12px;width:69px;height:42px;border-radius:55% 55% 28% 25%;background:linear-gradient(130deg,#30202c,#100c18);transform:rotate(-5deg);box-shadow:inset 8px 2px 8px #76506a}
+.person-right .hair{background:linear-gradient(130deg,#493024,#1a1112);height:48px;border-radius:55% 55% 35% 25%}
+.eye{position:absolute;top:29px;width:5px;height:7px;border-radius:50%;background:#38202b}
+.e1{left:15px}.e2{right:15px}
+.smile{position:absolute;bottom:11px;left:24px;width:13px;height:7px;border-bottom:2px solid #a64e62;border-radius:50%}
+.body{position:absolute;bottom:0;left:0;width:92px;height:91px;border-radius:35px 35px 14px 14px;background:linear-gradient(135deg,#ff8eb7,#b83270);box-shadow:inset -12px -8px 15px #6c174d55;transform:rotateX(-5deg)}
+.person-right .body{background:linear-gradient(135deg,#b9a1ff,#6548ad)}
+.heart3d{position:absolute;z-index:5;left:94px;top:43px;font-size:50px;color:#ff8ab8;text-shadow:0 0 12px #ff8ab8,0 0 34px #ff4f9b;transform:translateZ(65px);animation:heartBeat 1.25s ease-in-out infinite}
+.orbit{position:absolute;border:1px solid #ffc4dc55;border-radius:50%;transform-style:preserve-3d;pointer-events:none}
+.orbit-a{width:280px;height:90px;transform:rotateX(68deg) rotateZ(-12deg);animation:orbitSpin 12s linear infinite}
+.orbit-b{width:245px;height:120px;transform:rotateY(68deg) rotateZ(20deg);animation:orbitSpin 16s linear infinite reverse}
+.spark{position:absolute;color:#ffe0ed;text-shadow:0 0 12px #ff8ab8;font-size:23px;animation:twinkle 2s ease-in-out infinite}
+.s1{left:8%;top:25%}.s2{right:8%;top:18%;animation-delay:.7s}.s3{right:18%;bottom:15%;animation-delay:1.2s}
+.scene-caption{position:absolute;bottom:-2px;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ffc1d8}
+@keyframes coupleFloat{0%,100%{transform:translateY(4px) rotateY(-4deg)}50%{transform:translateY(-9px) rotateY(4deg)}}
+@keyframes leftSway{0%,100%{transform:rotateY(12deg) rotateZ(-3deg)}50%{transform:rotateY(5deg) rotateZ(2deg) translateX(4px)}}
+@keyframes rightSway{0%,100%{transform:rotateY(-12deg) rotateZ(3deg)}50%{transform:rotateY(-5deg) rotateZ(-2deg) translateX(-4px)}}
+@keyframes heartBeat{0%,100%{transform:translateZ(65px) scale(.9)}50%{transform:translateZ(85px) scale(1.2)}}
+@keyframes orbitSpin{to{rotate:360deg}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.7) translateY(0)}50%{opacity:1;transform:scale(1.2) translateY(-8px)}}
+
+.scene{height:230px;display:flex;align-items:center;justify-content:center;perspective:800px;margin:0 auto 10px}
+.gift{width:130px;height:115px;position:relative;transform-style:preserve-3d;animation:float 3s ease-in-out infinite}
+.box3d{position:absolute;bottom:0;width:130px;height:90px;background:linear-gradient(135deg,#ff9dbd,#d83e80);border-radius:8px;box-shadow:inset -12px -8px 20px #8f1d54aa;transform:rotateX(-8deg) rotateY(-15deg)}
+.box3d:before{content:"";position:absolute;left:54px;top:0;width:22px;height:100%;background:#ffe4ed}
+.lid{position:absolute;top:13px;left:-8px;width:146px;height:23px;background:#ffc1d8;border-radius:5px;transform:rotateY(-15deg) rotateX(8deg);box-shadow:0 5px 12px #0004}
+.bow{position:absolute;top:-13px;left:47px;width:38px;height:30px;border:9px solid #ffe4ed;border-radius:50% 50% 5px 50%;transform:rotate(25deg)}
+.bow:after{content:"";position:absolute;width:38px;height:30px;border:9px solid #ffe4ed;border-radius:50% 50% 50% 5px;left:19px;top:-8px;transform:rotate(55deg)}
+.heart{position:absolute;color:#ff8db7;font-size:28px;animation:rise 4s linear infinite;opacity:0}
+.heart:nth-child(2){left:15%;animation-delay:.5s}.heart:nth-child(3){right:18%;animation-delay:1.5s}.heart:nth-child(4){left:75%;animation-delay:2.4s}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-15px) rotateY(12deg)}}
+@keyframes rise{0%{transform:translateY(45px) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translateY(-190px) scale(1.3);opacity:0}}
+.tiny{font:12px Arial,sans-serif;color:#d9bdcc;margin-top:18px}
+.plan{text-align:left}
+.plan h2{text-align:center}
+.plan-intro{text-align:center}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:24px 0}
+.item{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff20;font:14px/1.45 Arial,sans-serif}
+.item input{accent-color:#ff79ad;width:18px;height:18px;flex:none;margin-top:1px}
+.item strong{display:block;color:#fff;margin-bottom:3px}
+.item span{color:#e8cbd8}
+.note{width:100%;min-height:76px;resize:vertical;border:1px solid #ffffff35;border-radius:15px;background:#ffffff0d;color:white;padding:14px;font:14px Arial,sans-serif}
+.note::placeholder{color:#d6b7c7}
+.progress{font:12px Arial,sans-serif;color:#ffc1d8;text-align:center;margin:10px}
+.final-heart{font-size:74px;display:inline-block;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.footer{font:11px Arial,sans-serif;color:#c6a9ba;margin-top:22px}
+@media(max-width:520px){.items{grid-template-columns:1fr}.scene{height:205px}.panel{padding:26px 19px}.item{padding:12px}}
+
+/* Cinematic, video-like atmosphere */
+.cinema-lights{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.8}
+.cinema-lights i{position:absolute;display:block;width:190px;height:190px;border-radius:50%;
+ background:radial-gradient(circle,#ffd6e8 0%,#ff6fa8 9%,#b04dff 24%,transparent 70%);
+ filter:blur(18px);opacity:.22;animation:driftLight 13s ease-in-out infinite alternate}
+.cinema-lights i:nth-child(1){left:-60px;top:18%;animation-delay:-2s}
+.cinema-lights i:nth-child(2){right:-70px;top:8%;animation-delay:-6s}
+.cinema-lights i:nth-child(3){left:35%;bottom:-100px;animation-delay:-4s}
+.cinema-lights i:nth-child(4){right:22%;bottom:15%;width:100px;height:100px;animation-delay:-8s}
+.cinema-lights i:nth-child(5){left:15%;top:5%;width:70px;height:70px;animation-delay:-10s}
+.film-grain{position:absolute;inset:0;pointer-events:none;opacity:.09;
+ background-image:radial-gradient(#fff 0.6px,transparent .8px);background-size:5px 5px;
+ mask-image:linear-gradient(transparent,#000 25%,#000 80%,transparent)}
+.music-toggle{margin-top:13px;border:1px solid #ffc1d866;border-radius:999px;
+ padding:10px 17px;background:#ffffff0c;color:#ffd8e7;font:12px Arial,sans-serif;
+ letter-spacing:.04em;cursor:pointer;transition:.2s}
+.music-toggle:hover{background:#ff79ad22;transform:translateY(-2px)}
+.music-toggle.playing{background:#ff79ad25;border-color:#ff9fc4;color:#fff}
+.cinematic-scene:after{content:"";position:absolute;inset:15px 0 20px;
+ background:linear-gradient(115deg,transparent 35%,#fff2 48%,transparent 60%);
+ transform:translateX(-130%);animation:lightSweep 7s ease-in-out infinite;pointer-events:none}
+@keyframes driftLight{0%{transform:translate3d(-15px,10px,0) scale(.8)}100%{transform:translate3d(45px,-35px,0) scale(1.35)}}
+@keyframes lightSweep{0%,35%{transform:translateX(-130%)}65%,100%{transform:translateX(130%)}}
+
+</style>
+</head>
+<body>
+<section class="screen active" id="one">
+ <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+ <div class="cinema-lights"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="film-grain"></div>
+ <span class="heart">♥</span><span class="heart">♡</span><span class="heart">♥</span>
+ <main class="panel">
+  <div class="eyebrow">A little question for my favourite person</div>
+  <div class="scene cinematic-scene" aria-label="Animated 3D romantic scene">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+    <div class="couple3d">
+      <div class="person person-left"><div class="hair"></div><div class="head"><div class="eye e1"></div><div class="eye e2"></div><div class="smile"></div></div><div class="body"></div></div>
+      <div class="person person-right"><div class="hair"></div><div class="head"><div class="eye e1"></div><div class="eye e2"></div><div class="smile"></div></div><div class="body"></div></div>
+      <div class="heart3d">♥</div>
+    </div>
+    <div class="scene-caption">a little world made for two</div>
+   </div>
+  <h1>Hey, Jazz!<br>♡</h1>
+  <p>I have a tiny question… and a whole day I'd love to spend with you.</p>
+  <div class="date">27 DECEMBER 2026</div>
+  <h2 style="font-size:clamp(25px,5vw,36px)">Will you go on a date with me?</h2>
+  <div class="actions">
+   <button class="btn" onclick="go(2)">YESSS! 💗</button>
+   <button class="btn secondary" onclick="tease()">Let me think…</button>
+  </div>
+  <div class="tiny" id="tease">P.S. I’m already smiling. ♡</div>
+  <button class="music-toggle" id="musicToggle" onclick="toggleMusic()" aria-label="Toggle romantic background music">♫ Play our little love song</button>
+ </main>
+</section>
+
+<section class="screen" id="two">
+ <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+ <main class="panel plan">
+  <div class="eyebrow" style="text-align:center">Our little day together</div>
+  <h2>Our Date Plan ✨</h2>
+  <p class="plan-intro">27 December 2026 · Just us, good vibes & lovely memories.</p>
+  <div class="items">
+   <label class="item"><input type="checkbox"><span><strong>01 · Go exploring</strong>Walk around, discover cute places and take pictures together.</span></label>
+   <label class="item"><input type="checkbox"><span><strong>02 · Long drive</strong>Favourite songs, pretty views and endless conversations.</span></label>
+   <label class="item"><input type="checkbox"><span><strong>03 · Sweet moments</strong>Hugs, cuddles and kisses — only if we both feel comfortable. ♡</span></label>
+   <label class="item"><input type="checkbox"><span><strong>04 · Food date</strong>Eat something delicious, share bites and save room for dessert.</span></label>
+   <label class="item"><input type="checkbox"><span><strong>05 · Cute photos</strong>Make memories we'll look back at and smile about.</span></label>
+   <label class="item"><input type="checkbox"><span><strong>06 · Just us</strong>Slow down, talk, laugh and enjoy being together.</span></label>
+  </div>
+  <textarea class="note" id="ideas" placeholder="Add your own ideas here, Jazz… 💌"></textarea>
+  <div class="progress" id="progress">0 little plans checked ♡</div>
+  <div class="actions">
+   <button class="btn secondary" onclick="go(1)">Back</button>
+   <button class="btn" onclick="go(3)">Next surprise →</button>
+  </div>
+ </main>
+</section>
+
+<section class="screen" id="three">
+ <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+ <main class="panel">
+  <div class="eyebrow">One last thing…</div>
+  <div class="final-heart">💗</div>
+  <h1>I love you,<br>Jazz.</h1>
+  <p>More than all the words on this little website could ever say. I don't need a perfect plan — I just want to spend time with you, make you smile, laugh with you and create beautiful memories together.</p>
+  <p style="font-size:19px;color:#ffc1d8">27 December, a date with you. That's my favourite plan. ♡</p>
+  <div class="actions">
+   <button class="btn" onclick="go(1)">Read it again ↺</button>
+  </div>
+  <div class="footer">Made with all my love · Aaru ♡</div>
+ </main>
+</section>
+<script>
+
+// Original gentle instrumental melody synthesized in-browser.
+// Browsers require a tap before audio can start; use the music button.
+let loveAudio = null, loveTimer = null, loveStep = 0, musicOn = false;
+const loveNotes = [
+ [523.25,659.25,783.99],[493.88,587.33,739.99],
+ [440.00,554.37,659.25],[392.00,493.88,587.33],
+ [440.00,554.37,659.25],[523.25,659.25,783.99],
+ [587.33,698.46,880.00],[523.25,659.25,783.99]
+];
+function playLoveChord(){
+ if(!loveAudio || !musicOn) return;
+ const now=loveAudio.currentTime;
+ const chord=loveNotes[loveStep % loveNotes.length];
+ chord.forEach((freq,i)=>{
+   const osc=loveAudio.createOscillator(), gain=loveAudio.createGain();
+   const filter=loveAudio.createBiquadFilter();
+   osc.type='sine'; osc.frequency.value=freq;
+   filter.type='lowpass'; filter.frequency.value=1800;
+   gain.gain.setValueAtTime(0.0001,now);
+   gain.gain.exponentialRampToValueAtTime(i===0?0.045:0.022,now+0.06);
+   gain.gain.exponentialRampToValueAtTime(0.0001,now+1.25);
+   osc.connect(filter); filter.connect(gain); gain.connect(loveAudio.destination);
+   osc.start(now); osc.stop(now+1.3);
+ });
+ // A soft high note gives the loop a delicate music-box sparkle.
+ const melody=[1046.5,987.77,880,783.99,880,1046.5,1174.66,1046.5];
+ const bell=loveAudio.createOscillator(), bellGain=loveAudio.createGain();
+ bell.type='triangle'; bell.frequency.value=melody[loveStep % melody.length];
+ bellGain.gain.setValueAtTime(0.0001,now);
+ bellGain.gain.exponentialRampToValueAtTime(0.025,now+0.03);
+ bellGain.gain.exponentialRampToValueAtTime(0.0001,now+0.8);
+ bell.connect(bellGain); bellGain.connect(loveAudio.destination);
+ bell.start(now); bell.stop(now+0.85);
+ loveStep++;
+}
+async function toggleMusic(){
+ const button=document.getElementById('musicToggle');
+ if(!loveAudio) loveAudio=new (window.AudioContext||window.webkitAudioContext)();
+ if(loveAudio.state==='suspended') await loveAudio.resume();
+ musicOn=!musicOn;
+ if(musicOn){
+   playLoveChord();
+   loveTimer=setInterval(playLoveChord,1250);
+   button.textContent='♫ Pause our little love song';
+   button.classList.add('playing');
+ }else{
+   clearInterval(loveTimer);
+   button.textContent='♫ Play our little love song';
+   button.classList.remove('playing');
+ }
+}
+
+const heroPanel=document.querySelector('#one .panel');
+if (window.matchMedia('(hover:hover)').matches) {
+ heroPanel.addEventListener('pointermove', e => {
+   const r=heroPanel.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+   heroPanel.style.transform=`perspective(1000px) rotateY(${x*5}deg) rotateX(${-y*4}deg)`;
+ });
+ heroPanel.addEventListener('pointerleave',()=>heroPanel.style.transform='');
+}
+function go(n){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(['','one','two','three'][n]).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function tease(){
+ const t=document.getElementById('tease');
+ t.textContent='Take your time, pretty girl… but I’m hoping for a YES. 🥹💗';
+}
+const checks=[...document.querySelectorAll('.item input')];
+checks.forEach(c=>c.addEventListener('change',()=>{
+ const n=checks.filter(x=>x.checked).length;
+ document.getElementById('progress').textContent=n+' of 6 little plans checked ♡';
+}));
+</script>
+</body>
+</html>
