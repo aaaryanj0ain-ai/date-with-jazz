@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d24">
+<title>A Date With Jazz ♡</title>
+<style>
+:root{--pink:#ff79ad;--rose:#ffb6cf;--cream:#fff5f8;--ink:#24152e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#170d24;color:var(--cream);min-height:100vh;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.screen{display:none;min-height:100svh;padding:28px 18px;position:relative;overflow:hidden}
+.screen.active{display:flex;align-items:center;justify-content:center;animation:fade .65s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bg-glow{position:absolute;width:330px;height:330px;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none}
+.g1{background:#fa438e;top:-120px;left:-100px}.g2{background:#8c5bff;bottom:-140px;right:-100px}
+.panel{width:min(720px,100%);position:relative;z-index:1;text-align:center;padding:clamp(24px,5vw,48px);border:1px solid #ffffff25;border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff06);box-shadow:0 24px 80px #0006;backdrop-filter:blur(14px)}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:#ffc1d8}
+h1{font-size:clamp(38px,8vw,66px);line-height:1.03;margin:15px 0;color:#fff}
+h2{font-size:clamp(30px,6vw,46px);margin:10px 0 18px}
+p{font:16px/1.65 Arial,sans-serif;color:#f7dce8}
+.date{font:15px Arial,sans-serif;letter-spacing:.12em;color:#ffc1d8;margin:18px 0 25px}
+.btn{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(110deg,#ff79ad,#ffb2c9);color:#38152a;font-weight:bold;box-shadow:0 9px 25px #ff79ad45;transition:.2s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.secondary{background:#ffffff12;color:#fff;border:1px solid #ffffff45;box-shadow:none}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.scene{height:230px;display:flex;align-items:center;justify-content:center;perspective:800px;margin:0 auto 10px}
+.gift{width:130px;height:115px;position:relative;transform-style:preserve-3d;animation:float 3s ease-in-out infinite}
+.box3d{position:absolute;bottom:0;width:130px;height:90px;background:linear-gradient(135deg,#ff9dbd,#d83e80);border-radius:8px;box-shadow:inset -12px -8px 20px #8f1d54aa;transform:rotateX(-8deg) rotateY(-15deg)}
+.box3d:before{content:"";position:absolute;left:54px;top:0;width:22px;height:100%;background:#ffe4ed}
+.lid{position:absolute;top:13px;left:-8px;width:146px;height:23px;background:#ffc1d8;border-radius:5px;transform:rotateY(-15deg) rotateX(8deg);box-shadow:0 5px 12px #0004}
+.bow{position:absolute;top:-13px;left:47px;width:38px;height:30px;border:9px solid #ffe4ed;border-radius:50% 50% 5px 50%;transform:rotate(25deg)}
+.bow:after{content:"";position:absolute;width:38px;height:30px;border:9px solid #ffe4ed;border-radius:50% 50% 50% 5px;left:19px;top:-8px;transform:rotate(55deg)}
+.heart{position:absolute;color:#ff8db7;font-size:28px;animation:rise 4s linear infinite;opacity:0}
+.heart:nth-child(2){left:15%;animation-delay:.5s}.heart:nth-child(3){right:18%;animation-delay:1.5s}.heart:nth-child(4){left:75%;animation-delay:2.4s}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-15px) rotateY(12deg)}}
+@keyframes rise{0%{transform:translateY(45px) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translateY(-190px) scale(1.3);opacity:0}}
+.tiny{font:12px Arial,sans-serif;color:#d9bdcc;margin-top:18px}
+.plan{text-align:left}
+.plan h2{text-align:center}
+.plan-intro{text-align:center}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:24px 0}
+.item{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:16px;background:#ffffff0d;border:1px solid #ffffff20;font:14px/1.45 Arial,sans-serif}
+.item input{accent-color:#ff79ad;width:18px;height:18px;flex:none;margin-top:1px}
+.item strong{display:block;color:#fff;margin-bottom:3px}
+.item span{color:#e8cbd8}
+.note{width:100%;min-height:76px;resize:vertical;border:1px solid #ffffff35;border-radius:15px;background:#ffffff0d;color:white;padding:14px;font:14px Arial,sans-serif}
+.note::placeholder{color:#d6b7c7}
+.progress{font:12px Arial,sans-serif;color:#ffc1d8;text-align:center;margin:10px}
+.final-heart{font-size:74px;display:inline-block;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.footer{font:11px Arial,sans-serif;color:#c6a9ba;margin-top:22px}
+@media(max-width:520px){.items{grid-template-columns:1fr}.scene{height:205px}.panel{padding:26px 19px}.item{padding:12px}}
+</style>
+</head>
+<body>
+<section class="screen active" id="one">
+ <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+ <span class="heart">♥</span><span class="heart">♡</span><span class="heart">♥</span>
+ <main class="panel">
+  <div class="eyebrow">A little question for my favourite person</div>
+  <div class="scene"><div class="gift"><div class="box3d"></div><div class="lid"></div><div class="bow"></div></div></div>
+  <h1>Hey, Jazz!<br>♡</h1>
+  <p>I have a tiny question… and a whole day I'd love to spend with you.</p>
+  <div class="date">27 DECEMBER 2026</div>
+  <h2 style="font-size:clamp(25px,5vw,36px)">Will you go on a date with me?</h2>
+  <div class="actions">
+   <button class="btn" onclick="go(2)">YESSS! 💗</button>
+   <button class="btn secondary" onclick="tease()">Let me think…</button>
+  </div>
+  <div class="tiny" id="tease">P.S. I’m already smiling. ♡</div>
+ </main>
+</section>
+
+<section class="screen" id="two">
+ <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+ <main class="panel plan">
+  <div class="eyebrow" style="text-align:center">Our little day together</div>
+  <h2>Our Date Plan ✨</h2>
+  <p class="plan-intro">27 December 2026 · Just us, good vibes & lovely memories.</p>
+  <div class="items">
+   <label class="item"><input type="checkbox"><span><strong>01 · Go exploring</strong>Walk around, discover cute places and take pictures together.</span></label>
+   <label class="item"><input type="checkbox"><span><strong>02 · Long drive</strong>Favourite songs, pretty views and endless conversations.</span></label>
+   <label class="item"><input type="checkbox"><span><strong>03 · Sweet moments</strong>Hugs, cuddles and kisses — only if we both feel comfortable. ♡</span></label>
+   <label class="item"><input type="checkbox"><span><strong>04 · Food date</strong>Eat something delicious, share bites and save room for dessert.</span></label>
+   <label class="item"><input type="checkbox"><span><strong>05 · Cute photos</strong>Make memories we'll look back at and smile about.</span></label>
+   <label class="item"><input type="checkbox"><span><strong>06 · Just us</strong>Slow down, talk, laugh and enjoy being together.</span></label>
+  </div>
+  <textarea class="note" id="ideas" placeholder="Add your own ideas here, Jazz… 💌"></textarea>
+  <div class="progress" id="progress">0 little plans checked ♡</div>
+  <div class="actions">
+   <button class="btn secondary" onclick="go(1)">Back</button>
+   <button class="btn" onclick="go(3)">Next surprise →</button>
+  </div>
+ </main>
+</section>
+
+<section class="screen" id="three">
+ <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+ <main class="panel">
+  <div class="eyebrow">One last thing…</div>
+  <div class="final-heart">💗</div>
+  <h1>I love you,<br>Jazz.</h1>
+  <p>More than all the words on this little website could ever say. I don't need a perfect plan — I just want to spend time with you, make you smile, laugh with you and create beautiful memories together.</p>
+  <p style="font-size:19px;color:#ffc1d8">27 December, a date with you. That's my favourite plan. ♡</p>
+  <div class="actions">
+   <button class="btn" onclick="go(1)">Read it again ↺</button>
+  </div>
+  <div class="footer">Made with all my love · Aaru ♡</div>
+ </main>
+</section>
+<script>
+function go(n){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(['','one','two','three'][n]).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function tease(){
+ const t=document.getElementById('tease');
+ t.textContent='Take your time, pretty girl… but I’m hoping for a YES. 🥹💗';
+}
+const checks=[...document.querySelectorAll('.item input')];
+checks.forEach(c=>c.addEventListener('change',()=>{
+ const n=checks.filter(x=>x.checked).length;
+ document.getElementById('progress').textContent=n+' of 6 little plans checked ♡';
+}));
+</script>
+</body>
+</html>
